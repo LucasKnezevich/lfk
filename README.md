@@ -8,18 +8,28 @@ A personal site I've used occasionally over the last few years for practice and 
 
 In the `lfk` directory, you can run:
 
-### `npm run build`
+### `npm install`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Installs the project dependencies.
 
 ### `npm run dev`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Starts the Vite development server at `http://localhost:5173` by default.
 
 ### `npm run build`
+
+Builds the app for production to the `dist` folder.
+
+### `npm run preview`
+
+Locally previews the production build.
+
+### `npm run test`
+
+Runs the test suite using Vitest.
+
+### `npm run lint`
+
+Runs ESLint against source files for code quality checks.
+
 
