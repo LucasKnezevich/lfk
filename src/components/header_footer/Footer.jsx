@@ -17,7 +17,7 @@ const Footer = () => {
         </a>
       </div>
       <p>&copy; Lucas Knezevich &nbsp;|&nbsp;&nbsp;
-        <Link to='/wings' className="footer_year">2024</Link>
+        <Link to='/wings' className="footer_year">2026</Link>
       </p>
 
     </div>

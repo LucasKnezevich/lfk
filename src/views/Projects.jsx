@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { ProjectCard } from '../components/ProjectCard'
+import domainData from '../assets/data/domains.json'
 
 const Projects = () => {
   const [gitHubRepos, setGitHubRepos] = useState([])
-  const domainData = require('../assets/data/domains.json')
 
   useEffect(() => {
     const fetchRepos = async () => {

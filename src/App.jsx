@@ -20,10 +20,10 @@ function App () {
         <div className="header-content-wrapper">
           <Header />
           <Routes>
-            <Route exact path='/' element={ <Home /> }/>
-            <Route exact path='/wings' element={ <Wings /> }/>
-            <Route exact path='/wings/signup' element={ <SignUp /> } />
-            <Route exact path='/projects' element={ <Projects /> } />
+            <Route path='/' element={ <Home /> }/>
+            <Route path='/wings' element={ <Wings /> }/>
+            <Route path='/wings/signup' element={ <SignUp /> } />
+            <Route path='/projects' element={ <Projects /> } />
           </Routes>
         </div>
         <Footer />

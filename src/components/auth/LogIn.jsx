@@ -3,11 +3,6 @@ import React, { useState, useEffect } from 'react'
 export default function LogIn () {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-
-  const [isEmailValid, setIsEmailValid] = useState(false)
-  const [isPasswordValid, setIsPasswordValid] = useState(false)
-  const [isFormValid, setIsFormValid] = useState(false)
-
   const [emailMessage, setEmailMessage] = useState('')
 
   // RegEx for email and password
@@ -15,34 +10,21 @@ export default function LogIn () {
   const emailRegEx = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/
 
   useEffect(() => {
-    // Email
+    const emailValid = email.length > 0 && emailRegEx.test(email)
+
     if (email.length === 0) {
       setEmailMessage('')
-      setIsEmailValid(false)
-    } else if (email.length !== 0 && !email.match(emailRegEx)) {
+    } else if (!emailValid) {
       setEmailMessage('Please enter a valid email.')
-      setIsEmailValid(false)
-    } else if (email.match(emailRegEx)) {
+    } else {
       setEmailMessage('')
-      setIsEmailValid(true)
     }
+  }, [email])
 
-    // Password
-    if (password.length <= 0) {
-      setIsPasswordValid(false)
-    } else {
-      setIsPasswordValid(true)
-    }
+  const isFormValid = email.length > 0 && emailRegEx.test(email) && password.length > 0
 
-    // Form
-    if (isEmailValid && isPasswordValid) {
-      setIsFormValid(true)
-    } else {
-      setIsFormValid(false)
-    }
-  })
-
-  function validateLogIn () {
+  function validateLogIn (event) {
+    event.preventDefault()
     if (isFormValid) {
       alert('Invalid credentials.')
     } else {
@@ -53,7 +35,7 @@ export default function LogIn () {
   return (
     <div className="login view_content">
 
-      <form action="" className="login_form form">
+      <form action="" className="login_form form" onSubmit={validateLogIn}>
         <div className="input_section">
           <div className="input_label_section">
             <label htmlFor="email">Email</label>
@@ -83,7 +65,7 @@ export default function LogIn () {
           />
         </div>
 
-        <button className="form_submit_btn" onClick={validateLogIn}>Log In</button>
+        <button type="submit" className="form_submit_btn">Log In</button>
 
       </form>
 

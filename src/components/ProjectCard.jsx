@@ -7,7 +7,7 @@ export const ProjectCard = ({ name, description, url }) => {
 
   return (
     <div className="project-card">
-      <a href={url} target="blank" className="project-link">
+      <a href={url} target="_blank" rel="noopener noreferrer" className="project-link">
         <h1>{name}</h1>
         {showDescription
           ? (

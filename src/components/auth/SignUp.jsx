@@ -7,8 +7,6 @@ export default function SignUp () {
   const [password2, setPassword2] = useState('')
 
   // Validating user input
-  const [isEmailValid, setIsEmailValid] = useState(false)
-  const [isPasswordValid, setIsPasswordValid] = useState(false)
   const [isFormValid, setIsFormValid] = useState(false)
 
   // WARNING MESSAGES
@@ -19,73 +17,52 @@ export default function SignUp () {
   // RegEx for email and password
   // eslint-disable-next-line no-useless-escape
   const emailRegEx = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/
-  const passwordRegExFull = /(?=.*[0-9])*(?=.*[!@#$%^&*()\-__+.])/
-  const passwordNumberRegEx = /(?=.*[0-9])/
-  const passwordSpecialCharRegEx = /(?=.*[!@#$%^&*()\-__+.])/
+  const passwordNumberRegEx = /[0-9]/
+  const passwordSpecialCharRegEx = /[!@#$%^&*()\-_.+]/
 
   useEffect(() => {
-    // Email
+    const emailValid = email.length > 0 && emailRegEx.test(email)
+    const password2Valid = password2.length >= 8 && password1 === password2 && passwordNumberRegEx.test(password2) && passwordSpecialCharRegEx.test(password2)
+
     if (email.length === 0) {
       setEmailMessage('')
-      setIsEmailValid(false)
-    } else if (email.length !== 0 && !email.match(emailRegEx)) {
+    } else if (!emailValid) {
       setEmailMessage('Please enter a valid email.')
-      setIsEmailValid(false)
-    } else if (email.match(emailRegEx)) {
+    } else {
       setEmailMessage('')
-      setIsEmailValid(true)
     }
 
-    // Password 1
     if (password1.length === 0) {
       setPassword1Message('')
     } else if (password1.length < 8) {
       setPassword1Message('Must be at least 8 characters.')
-    } else if (!password1.match(passwordNumberRegEx)) {
+    } else if (!passwordNumberRegEx.test(password1)) {
       setPassword1Message('Needs at least 1 number.')
-    } else if (!password1.match(passwordSpecialCharRegEx)) {
+    } else if (!passwordSpecialCharRegEx.test(password1)) {
       setPassword1Message('Needs at least 1 special character.')
-    } else if (password1.length >= 8 && password1.match(passwordRegExFull)) {
+    } else {
       setPassword1Message('')
     }
 
-    // Password 2 & checking for match to password 1
-    // This is what sets isPasswordValid
     if (password2.length === 0) {
       setPassword2Message('')
-      setIsPasswordValid(false)
     } else if (password2.length < 8) {
       setPassword2Message('Must be at least 8 characters.')
-      setIsPasswordValid(false)
-    } else if (!password2.match(passwordNumberRegEx)) {
+    } else if (!passwordNumberRegEx.test(password2)) {
       setPassword2Message('Needs at least 1 number.')
-      setIsPasswordValid(false)
-    } else if (!password2.match(passwordSpecialCharRegEx)) {
+    } else if (!passwordSpecialCharRegEx.test(password2)) {
       setPassword2Message('Needs at least 1 special character.')
-      setIsPasswordValid(false)
     } else if (password1 !== password2) {
       setPassword2Message('Passwords must match')
-    } else if (
-      password2.length >= 8 &&
-      password2.match(passwordRegExFull) &&
-      password1 === password2
-    ) {
-      setPassword2Message('')
-      setIsPasswordValid(true)
-    }
-
-    // Determining if the form is valid to be submitted
-    if (
-      isPasswordValid &&
-      isEmailValid
-    ) {
-      setIsFormValid(true)
     } else {
-      setIsFormValid(false)
+      setPassword2Message('')
     }
-  })
 
-  function validateSignUp () {
+    setIsFormValid(emailValid && password2Valid)
+  }, [email, password1, password2])
+
+  function validateSignUp (event) {
+    event.preventDefault()
     if (isFormValid) {
       alert('Success')
     } else {
@@ -96,7 +73,7 @@ export default function SignUp () {
   return (
     <div className="signup view_content">
 
-      <form action="" className="signup_form form">
+      <form action="" className="signup_form form" onSubmit={validateSignUp}>
 
         <div className="input_section">
 
@@ -145,7 +122,7 @@ export default function SignUp () {
           />
         </div>
 
-        <button className="form_submit_btn" onClick={validateSignUp}>Create Account</button>
+        <button type="submit" className="form_submit_btn">Create Account</button>
 
       </form>
 
